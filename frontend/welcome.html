@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trợ lý Chấm bài Thông minh - Chào mừng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        .welcome-container {
+            width: 100%;
+            max-width: 1280px;
+            height: 832px;
+            background-color: #FFFFFF;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        /* Header Section */
+        .header {
+            position: absolute;
+            top: 23px;
+            left: 28px;
+            width: 157px;
+            height: 60px;
+        }
+
+        .logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Blue Banner Section */
+        .banner {
+            position: absolute;
+            top: 96px;
+            left: 0;
+            width: 100%;
+            height: 140px;
+            background-color: rgba(30, 144, 255, 0.25);
+            display: flex;
+            align-items: center;
+            padding: 0 156px;
+        }
+
+        .teacher-avatar {
+            width: 117px;
+            height: 96px;
+            border-radius: 50px;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+
+        .greeting-box {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            padding: 7px 21px;
+            flex: 1;
+            max-width: 536px;
+        }
+
+        .greeting-text {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            font-size: 20px;
+            line-height: 1.8em;
+            color: #000000;
+        }
+
+        /* Classes Section */
+        .classes-section {
+            position: absolute;
+            top: 290px;
+            left: 156px;
+            width: calc(100% - 312px);
+        }
+
+        .classes-title {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            line-height: 1.8em;
+            color: #000000;
+            margin-bottom: 40px;
+        }
+
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 227px);
+            gap: 97px;
+        }
+
+        /* Class Card */
+        .class-card {
+            width: 227px;
+            height: 276px;
+            background-color: #FFFFFF;
+            border: 1px solid #C6CCD8;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .class-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .class-image {
+            width: 225px;
+            height: 120px;
+            border-radius: 19px 19px 0px 0px;
+            object-fit: cover;
+            position: absolute;
+            top: 1px;
+            left: 1px;
+        }
+
+        .class-divider {
+            position: absolute;
+            top: 121px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ADB5C1;
+        }
+
+        .class-info {
+            position: absolute;
+            top: 130px;
+            left: 15px;
+            right: 15px;
+        }
+
+        .class-name {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 16px;
+            line-height: 2.25em;
+            color: #000000;
+            margin-bottom: 5px;
+        }
+
+        .class-details {
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 1.33em;
+            color: #000000;
+            margin-bottom: 20px;
+        }
+
+        .grade-button {
+            position: absolute;
+            bottom: 17px;
+            left: 15px;
+            width: 108px;
+            height: 27px;
+            background-color: rgba(30, 144, 255, 0.25);
+            border: none;
+            border-radius: 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 2.57em;
+            color: #000000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .grade-button:hover {
+            background-color: rgba(30, 144, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .welcome-container {
+                max-width: 100%;
+                height: auto;
+                padding: 20px;
+            }
+
+            .header {
+                position: static;
+                margin-bottom: 20px;
+            }
+
+            .banner {
+                position: static;
+                margin-bottom: 30px;
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .teacher-avatar {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .classes-section {
+                position: static;
+                width: 100%;
+            }
+
+            .classes-grid {
+                grid-template-columns: repeat(auto-fit, minmax(227px, 1fr));
+                gap: 30px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .banner {
+                height: auto;
+                padding: 15px;
+            }
+
+            .teacher-avatar {
+                width: 80px;
+                height: 80px;
+            }
+
+            .greeting-text {
+                font-size: 18px;
+            }
+
+            .classes-title {
+                font-size: 18px;
+                margin-bottom: 30px;
+            }
+
+            .classes-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .class-card {
+                width: 100%;
+                max-width: 300px;
+                margin: 0 auto;
+            }
+
+            .class-image {
+                width: calc(100% - 2px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-container {
+                padding: 15px;
+            }
+
+            .header {
+                margin-bottom: 15px;
+            }
+
+            .banner {
+                padding: 10px;
+            }
+
+            .teacher-avatar {
+                width: 60px;
+                height: 60px;
+            }
+
+            .greeting-text {
+                font-size: 16px;
+            }
+
+            .classes-title {
+                font-size: 16px;
+                margin-bottom: 20px;
+            }
+
+            .class-card {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="welcome-container">
+        <!-- Header with Logo -->
+        <div class="header">
+            <img src="assets/logo-1049a9.png" alt="Wizzdom Logo" class="logo">
+        </div>
+
+        <!-- Blue Banner with Greeting -->
+        <div class="banner">
+            <img src="assets/teacher-avatar-7b4c49.png" alt="Teacher Avatar" class="teacher-avatar">
+            <div class="greeting-box">
+                <p class="greeting-text">Xin chào, thầy Hoàng! Để bắt đầu, thầy hãy chọn lớp học thầy muốn chấm hôm nay nhé!</p>
+            </div>
+        </div>
+
+        <!-- Classes Section -->
+        <div class="classes-section">
+            <h2 class="classes-title">Các lớp học</h2>
+            
+            <div class="classes-grid">
+                <!-- Class Card 1 -->
+                <div class="class-card" onclick="selectClass('10A3')">
+                    <img src="assets/class-image-4109a5.png" alt="Class 10A3" class="class-image">
+                    <div class="class-divider"></div>
+                    <div class="class-info">
+                        <h3 class="class-name">Lớp 10A3</h3>
+                        <p class="class-details">
+                            Giáo viên phụ trách: X<br>
+                            Giờ học hàng tuần: Y
+                        </p>
+                    </div>
+                    <button class="grade-button">Chấm bài</button>
+                </div>
+
+                <!-- Class Card 2 -->
+                <div class="class-card" onclick="selectClass('10A3')">
+                    <img src="assets/class-image-4109a5.png" alt="Class 10A3" class="class-image">
+                    <div class="class-divider"></div>
+                    <div class="class-info">
+                        <h3 class="class-name">Lớp 10A3</h3>
+                        <p class="class-details">
+                            Giáo viên phụ trách: X<br>
+                            Giờ học hàng tuần: Y
+                        </p>
+                    </div>
+                    <button class="grade-button">Chấm bài</button>
+                </div>
+
+                <!-- Class Card 3 -->
+                <div class="class-card" onclick="selectClass('10A3')">
+                    <img src="assets/class-image-4109a5.png" alt="Class 10A3" class="class-image">
+                    <div class="class-divider"></div>
+                    <div class="class-info">
+                        <h3 class="class-name">Lớp 10A3</h3>
+                        <p class="class-details">
+                            Giáo viên phụ trách: X<br>
+                            Giờ học hàng tuần: Y
+                        </p>
+                    </div>
+                    <button class="grade-button">Chấm bài</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { requireAuthOrRedirect } from './scripts/auth.js';
+        requireAuthOrRedirect('index.html');
+
+        function selectClass(className) {
+            alert(`Đã chọn lớp ${className}! (This is a demo)`);
+            // Here you would typically navigate to the grading interface
+        }
+
+        // Add click handlers for grade buttons
+        document.querySelectorAll('.grade-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const className = this.closest('.class-card').querySelector('.class-name').textContent;
+                alert(`Bắt đầu chấm bài cho ${className}! (This is a demo)`);
+            });
+        });
+    </script>
+</body>
+</html>
+
